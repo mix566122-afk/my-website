@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaMaster - Изучайте языки с удовольствием</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+            --warning: #facc15;
+            --premium-gold: #ffd700;
+            --premium-gradient: linear-gradient(135deg, #ffd700, #ff8c00);
+            --error: #ef4444;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .logo i {
+            color: var(--premium-gold);
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-premium {
+            background: var(--premium-gradient);
+            color: var(--dark);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .btn-hero {
+            padding: 16px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+        .btn-start {
+            background: white;
+            color: var(--primary);
+        }
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        /* Premium Courses Section */
+        .premium-courses {
+            padding: 80px 0;
+            background: white;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 2px solid var(--premium-gold);
+            cursor: pointer;
+        }
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .premium-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--premium-gradient);
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+            z-index: 10;
+        }
+        .course-header {
+            background: linear-gradient(135deg, var(--premium-gold), #ff8c00);
+            color: var(--dark);
+            padding: 25px;
+            text-align: center;
+        }
+        .course-header h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .course-duration {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .course-content {
+            padding: 30px;
+        }
+        .course-description {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        .course-features {
+            margin-bottom: 25px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+        .feature-item i {
+            color: var(--premium-gold);
+            font-size: 1.2rem;
+        }
+        .course-level {
+            display: inline-block;
+            padding: 6px 18px;
+            background: linear-gradient(135deg, var(--premium-gold), #ff8c00);
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        /* Course Content Section */
+        .course-content-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e6e9f0 100%);
+            display: none;
+        }
+        .course-header-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+        .course-header-section h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        .course-header-section .course-duration {
+            background: linear-gradient(135deg, var(--premium-gold), #ff8c00);
+            color: var(--dark);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .lessons-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .lesson-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .lesson-item:hover {
+            transform: translateY(-5px);
+        }
+        .lesson-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        .lesson-item p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .lesson-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        .lesson-duration {
+            background: var(--light);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        /* Quiz Section */
+        .quiz-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e6e9f0 100%);
+            display: none;
+        }
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .quiz-header h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .quiz-option {
+            padding: 15px 20px;
+            background: var(--light);
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #e7f3ff;
+        }
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: #dbeafe;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+        }
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .quiz-progress {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        .btn-quiz {
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-submit:hover {
+            background: var(--secondary);
+        }
+        .btn-next {
+            background: var(--success);
+            color: white;
+        }
+        .btn-next:hover {
+            background: #22c55e;
+        }
+        /* Payment Section */
+        .payment-section {
+            padding: 80px 0;
+            background: white;
+            display: none;
+        }
+        .payment-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+        .payment-header {
+            margin-bottom: 30px;
+        }
+        .payment-header h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        .payment-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-group {
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .card-row {
+            display: flex;
+            gap: 15px;
+        }
+        .card-col {
+            flex: 1;
+        }
+        .success-message {
+            background: linear-gradient(135deg, var(--success), #22c55e);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+        }
+        .success-message h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #888;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-hero {
+                width: 100%;
+                max-width: 300px;
+            }
+            .quiz-container, .payment-container, .course-header-section {
+                padding: 20px;
+            }
+            .card-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .courses-grid, .lessons-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" onclick="showCourses()">
+                    <i class="fas fa-language"></i>
+                    LinguaMaster
+                </a>
+                <div class="nav-links">
+                    <a href="#" onclick="showCourses()">Курсы</a>
+                    <a href="#" onclick="showCourses()">Премиум</a>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" onclick="showCourses()">Назад</button>
+                    <button class="btn btn-premium" onclick="showPayment()">Премиум</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="container">
+            <h1>Станьте свободно говорящим на иностранном языке</h1>
+            <p>30-дневные премиум курсы для достижения свободного владения разговорным языком. Настоящие диалоги, живая лексика и практические навыки общения.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-hero btn-start" onclick="showCourses()">Посмотреть курсы</button>
+                <button class="btn btn-hero btn-premium" onclick="showPayment()">Активировать премиум</button>
+            </div>
+        </div>
+    </section>
+    <!-- Premium Courses Section -->
+    <section class="premium-courses" id="coursesSection">
+        <div class="container">
+            <div class="section-title">
+                <h2>Премиум курсы на 30 дней</h2>
+                <p>Комплексные программы для достижения свободного владения разговорным языком</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card" onclick="showCourseContent('englishFluent')">
+                    <div class="premium-tag">PREMIUM</div>
+                    <div class="course-header">
+                        <h3>Английский для свободного общения</h3>
+                        <div class="course-duration">30 дней интенсива</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-level">Уровень: B1 → C1</div>
+                        <p class="course-description">Освойте разговорный английский для повседневного общения, работы и путешествий. Реальные диалоги, идиомы, сленг и культурные особенности.</p>
+                        <div class="course-features">
+                            <div class="feature-item">
+                                <i class="fas fa-comments"></i>
+                                <span>Разговорная практика с носителями</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-film"></i>
+                                <span>Видео уроки из реальных ситуаций</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-microphone"></i>
+                                <span>Тренировка произношения и интонации</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-book"></i>
+                                <span>2000+ слов и фраз для свободного общения</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" onclick="showCourseContent('spanishFluent')">
+                    <div class="premium-tag">PREMIUM</div>
+                    <div class="course-header">
+                        <h3>Испанский для реального мира</h3>
+                        <div class="course-duration">30 дней интенсива</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-level">Уровень: A2 → B2</div>
+                        <p class="course-description">Научитесь свободно общаться на испанском в любой ситуации: от заказа в ресторане до деловых переговоров. Латиноамериканский и европейский варианты.</p>
+                        <div class="course-features">
+                            <div class="feature-item">
+                                <i class="fas fa-comments"></i>
+                                <span>Диалоги из повседневной жизни</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-music"></i>
+                                <span>Испаноязычная музыка и культура</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-globe-americas"></i>
+                                <span>Региональные особенности и акценты</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Сертификат о завершении курса</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" onclick="showCourseContent('frenchFluent')">
+                    <div class="premium-tag">PREMIUM</div>
+                    <div class="course-header">
+                        <h3>Французский как родной</h3>
+                        <div class="course-duration">30 дней интенсива</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-level">Уровень: B1 → C1</div>
+                        <p class="course-description">Достигните уровня свободного владения французским языком. Изучайте язык через литературу, кино, искусство и повседневные ситуации.</p>
+                        <div class="course-features">
+                            <div class="feature-item">
+                                <i class="fas fa-book-open"></i>
+                                <span>Французская литература и философия</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-theater-masks"></i>
+                                <span>Театр и кинематограф на французском</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-wine-glass"></i>
+                                <span>Культура и традиции Франции</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-headphones"></i>
+                                <span>Аудио материалы с носителями языка</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Course Content Section -->
+    <section class="course-content-section" id="courseContentSection">
+        <div class="container">
+            <div class="course-header-section">
+                <h2 id="courseTitle">Английский для свободного общения</h2>
+                <p id="courseDescription">Освойте разговорный английский для повседневного общения, работы и путешествий. Реальные диалоги, идиомы, сленг и культурные особенности.</p>
+                <div class="course-duration" id="courseDuration">30 дней интенсива</div>
+            </div>
+            <div class="lessons-list" id="lessonsList">
+                <!-- Lessons will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+    <!-- Quiz Section -->
+    <section class="quiz-section" id="quizSection">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h2 id="quizTitle">Практика разговорного английского</h2>
+                    <div class="quiz-progress" id="quizProgress">Вопрос 1 из 10</div>
+                </div>
+                <div class="quiz-question" id="quizQuestion">Как правильно ответить на вопрос "How are you doing?" в неформальной ситуации?</div>
+                <div class="quiz-options" id="quizOptions">
+                    <!-- Options will be populated by JavaScript -->
+                </div>
+                <div class="quiz-controls">
+                    <button class="btn btn-quiz btn-submit" onclick="submitAnswer()">Проверить</button>
+                    <button class="btn btn-quiz btn-next" onclick="nextQuestion()" style="display: none;">Следующий</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Payment Section -->
+    <section class="payment-section" id="paymentSection">
+        <div class="container">
+            <div class="payment-container">
+                <div class="payment-header">
+                    <h2>Активация премиум подписки</h2>
+                    <p>Введите данные вашей карты для доступа ко всем 30-дневным курсам</p>
+                </div>
+                <div class="payment-form">
+                    <div class="form-group">
+                        <label for="cardNumber">Номер карты</label>
+                        <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="card-row">
+                        <div class="card-col">
+                            <div class="form-group">
+                                <label for="expiryDate">Срок действия (ММ/ГГ)</label>
+                                <input type="text" id="expiryDate" class="form-control" placeholder="01/25" maxlength="5">
+                            </div>
+                        </div>
+                        <div class="card-col">
+                            <div class="form-group">
+                                <label for="cvv">CVV код</label>
+                                <input type="text" id="cvv" class="form-control" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-premium btn-hero" onclick="activatePremium()">Активировать премиум</button>
+                </div>
+                <div class="success-message" id="successMessage">
+                    <h3><i class="fas fa-check-circle"></i> Премиум активирован!</h3>
+                    <p>Теперь у вас есть доступ ко всем 30-дневным курсам для свободного владения языками!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LinguaMaster</h3>
+                    <p>Лучшая платформа для изучения иностранных языков с удовольствием и эффективностью.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Языки</h3>
+                    <ul>
+                        <li><a href="#" onclick="showCourses()">Английский</a></li>
+                        <li><a href="#" onclick="showCourses()">Испанский</a></li>
+                        <li><a href="#" onclick="showCourses()">Французский</a></li>
+                        <li><a href="#" onclick="showCourses()">Немецкий</a></li>
+                        <li><a href="#" onclick="showCourses()">Китайский</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#" onclick="showCourses()">Помощь</a></li>
+                        <li><a href="#" onclick="showCourses()">Контакты</a></li>
+                        <li><a href="#" onclick="showCourses()">FAQ</a></li>
+                        <li><a href="#" onclick="showCourses()">Отзывы</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 LinguaMaster. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Global variables
+        let isPremium = false;
+        let currentCourse = null;
+        let currentLessonIndex = null;
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let selectedOption = null;
+        let score = 0;
+
+        // Fisher-Yates shuffle
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Course data with lessons and per-lesson quizzes
+        const courses = {
+            englishFluent: {
+                title: "Английский для свободного общения",
+                description: "Освойте разговорный английский для повседневного общения, работы и путешествий. Реальные диалоги, идиомы, сленг и культурные особенности.",
+                duration: "30 дней интенсива",
+                lessons: [
+                    {
+                        title: "День 1: Приветствия и знакомства",
+                        description: "Научитесь представляться, задавать базовые вопросы и поддерживать простой разговор при первой встрече.",
+                        duration: "25 мин",
+                        type: "dialog",
+                        quiz: {
+                            title: "Приветствия и знакомства",
+                            questions: [
+                                {
+                                    question: "Как сказать 'Привет!' неформально?",
+                                    options: ["Hi!", "Hello!", "Good morning!", "Greetings!"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Как тебя зовут?'",
+                                    options: ["What's your name?", "Who are you?", "Tell me your name.", "Your name please?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как ответить на 'How are you?'",
+                                    options: ["I'm fine, thanks!", "I'm 25.", "Yes, I am.", "Goodbye!"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Приятно познакомиться'?",
+                                    options: ["Nice to meet you!", "See you later!", "Thank you!", "Good job!"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Откуда ты?'",
+                                    options: ["Where are you from?", "Where do you live?", "What country?", "Your origin?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Я из России'?",
+                                    options: ["I'm from Russia.", "I live in Russia.", "Russia is my home.", "I born in Russia."],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как ответить 'Меня зовут Алекс'?",
+                                    options: ["My name is Alex.", "I am Alex.", "Call me Alex.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'До встречи!'?",
+                                    options: ["See you!", "Goodbye!", "Bye-bye!", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Сколько тебе лет?'",
+                                    options: ["How old are you?", "What is your age?", "When were you born?", "How many years?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Мне 30 лет'?",
+                                    options: ["I'm 30 years old.", "I have 30 years.", "My age is 30.", "I'm thirty."],
+                                    correct: 0
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 2: Повседневные ситуации",
+                        description: "Практика диалогов в магазине, ресторане, на улице и в общественном транспорте.",
+                        duration: "30 мин",
+                        type: "practice",
+                        quiz: {
+                            title: "Повседневные ситуации",
+                            questions: [
+                                {
+                                    question: "Как спросить 'Сколько это стоит?'",
+                                    options: ["How much is it?", "What is the price?", "How many cost?", "How much money?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Я хочу купить это'?",
+                                    options: ["I'd like to buy this.", "I want this buy.", "Buy this for me.", "This is mine."],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Где туалет?'",
+                                    options: ["Where is the restroom?", "Toilet please?", "WC location?", "Bathroom?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Счёт, пожалуйста' в ресторане?",
+                                    options: ["Check, please!", "Bill, please!", "Pay now!", "Both A and B"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Как пройти к метро?'",
+                                    options: ["How can I get to the subway?", "Where is metro?", "Subway direction?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Мне нужно такси'?",
+                                    options: ["I need a taxi.", "Call me a cab.", "Taxi, please!", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Это далеко?'",
+                                    options: ["Is it far?", "How far is it?", "Far away?", "Distance?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Поверните направо'?",
+                                    options: ["Turn right.", "Go right.", "Right turn.", "All correct"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Вы говорите по-английски?'",
+                                    options: ["Do you speak English?", "English please?", "Speak English?", "You English?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Я потерялся'?",
+                                    options: ["I'm lost.", "I don't know where I am.", "I can't find my way.", "All of the above"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 3: Рассказ о себе",
+                        description: "Как говорить о своей работе, хобби, семье и интересах на английском языке.",
+                        duration: "28 мин",
+                        type: "speaking",
+                        quiz: {
+                            title: "Рассказ о себе",
+                            questions: [
+                                {
+                                    question: "Как сказать 'Я работаю программистом'?",
+                                    options: ["I work as a programmer.", "I am working in IT.", "My job is programming.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Чем вы занимаетесь?'",
+                                    options: ["What do you do?", "What is your job?", "What's your occupation?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'У меня есть жена и двое детей'?",
+                                    options: ["I have a wife and two kids.", "My family: wife and two children.", "I'm married with two children.", "All correct"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Моё хобби — чтение'?",
+                                    options: ["My hobby is reading.", "I like to read.", "Reading is my hobby.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Где вы работаете?'",
+                                    options: ["Where do you work?", "What company?", "Your workplace?", "All of the above"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Я люблю путешествовать'?",
+                                    options: ["I love traveling.", "Traveling is my passion.", "I enjoy trips.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я учусь в университете'?",
+                                    options: ["I'm a university student.", "I study at university.", "I go to college.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Сколько у вас братьев и сестёр?'",
+                                    options: ["How many siblings do you have?", "Brothers and sisters?", "Family size?", "All of the above"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Я увлекаюсь спортом'?",
+                                    options: ["I'm into sports.", "Sports are my thing.", "I enjoy sports.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я живу в Москве'?",
+                                    options: ["I live in Moscow.", "Moscow is my home.", "I reside in Moscow.", "All correct"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 4: Времена и глаголы",
+                        description: "Практика Present Simple, Present Continuous и Past Simple в разговорной речи.",
+                        duration: "35 мин",
+                        type: "grammar",
+                        quiz: {
+                            title: "Времена и глаголы",
+                            questions: [
+                                {
+                                    question: "Как правильно: 'She ___ to school every day.'",
+                                    options: ["go", "goes", "going", "gone"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Как правильно: 'They ___ dinner now.'",
+                                    options: ["eat", "eats", "are eating", "ate"],
+                                    correct: 2
+                                },
+                                {
+                                    question: "Как правильно: 'I ___ to London last year.'",
+                                    options: ["go", "went", "have gone", "was going"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Какой глагол в Present Continuous?",
+                                    options: ["I play", "I am playing", "I played", "I have played"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Как правильно: 'He ___ football every weekend.'",
+                                    options: ["play", "plays", "is playing", "played"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Как правильно: 'We ___ TV at the moment.'",
+                                    options: ["watch", "watches", "are watching", "watched"],
+                                    correct: 2
+                                },
+                                {
+                                    question: "Как правильно: 'She ___ her homework yesterday.'",
+                                    options: ["do", "does", "did", "done"],
+                                    correct: 2
+                                },
+                                {
+                                    question: "Какой глагол в Past Simple?",
+                                    options: ["I go", "I am going", "I went", "I have gone"],
+                                    correct: 2
+                                },
+                                {
+                                    question: "Как правильно: 'They ___ in Paris now.'",
+                                    options: ["live", "lives", "are living", "lived"],
+                                    correct: 2
+                                },
+                                {
+                                    question: "Как правильно: 'I ___ coffee every morning.'",
+                                    options: ["drink", "drinks", "am drinking", "drank"],
+                                    correct: 0
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 5: Идиомы и сленг",
+                        description: "Изучение популярных английских идиом и разговорных выражений.",
+                        duration: "32 мин",
+                        type: "vocabulary",
+                        quiz: {
+                            title: "Идиомы и сленг",
+                            questions: [
+                                {
+                                    question: "Что означает 'It's raining cats and dogs'?",
+                                    options: ["Идёт дождь", "Льёт как из ведра", "Идёт снег", "Гроза"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Что означает 'Break a leg'?",
+                                    options: ["Сломай ногу", "Удачи!", "Будь осторожен", "Провалиться"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Что означает 'Hit the sack'?",
+                                    options: ["Ударить мешок", "Ложиться спать", "Начать драку", "Работать"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Что означает 'Piece of cake'?",
+                                    options: ["Кусок торта", "Лёгкое дело", "Сладкое", "Десерт"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Что означает 'Spill the beans'?",
+                                    options: ["Пролить фасоль", "Рассказать секрет", "Испортить еду", "Разозлиться"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Что означает 'Cost an arm and a leg'?",
+                                    options: ["Стоить очень дорого", "Потерять конечности", "Быть бесплатным", "Стоить копейки"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Что означает 'Bite the bullet'?",
+                                    options: ["Укусить пулю", "Принять трудное решение", "Испугаться", "Сдаться"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Что означает 'Let the cat out of the bag'?",
+                                    options: ["Выпустить кота", "Рассказать секрет", "Купить сумку", "Найти кота"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Что означает 'Under the weather'?",
+                                    options: ["Под дождём", "Чувствовать себя плохо", "На улице", "Быть в форме"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Что означает 'The ball is in your court'?",
+                                    options: ["Мяч на твоей стороне", "Твоя очередь действовать", "Игра началась", "Ты проиграл"],
+                                    correct: 1
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 6: Телефонные разговоры",
+                        description: "Как вести телефонные переговоры на английском: от простых звонков до деловых разговоров.",
+                        duration: "27 мин",
+                        type: "dialog",
+                        quiz: {
+                            title: "Телефонные разговоры",
+                            questions: [
+                                {
+                                    question: "Как сказать 'Можно поговорить с Джоном?'",
+                                    options: ["Can I speak to John?", "Is John there?", "May I talk to John?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Это Анна' при звонке?",
+                                    options: ["This is Anna.", "I am Anna.", "Anna speaking.", "Both A and C"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я перезвоню позже'?",
+                                    options: ["I'll call back later.", "Call you later.", "I'll ring you back.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Кто говорит?'",
+                                    options: ["Who's speaking?", "Who is this?", "May I know who's calling?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Линия занята'?",
+                                    options: ["The line is busy.", "It's busy.", "Busy signal.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Оставьте сообщение'?",
+                                    options: ["Please leave a message.", "Leave your message.", "Record a message.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я не слышу вас'?",
+                                    options: ["I can't hear you.", "You're breaking up.", "Bad connection.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Переведите меня к менеджеру'?",
+                                    options: ["Can I speak to the manager?", "Put me through to the manager.", "Manager, please.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Вы ошиблись номером'?",
+                                    options: ["You've got the wrong number.", "Wrong number.", "This isn't the right person.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Пожалуйста, подождите'?",
+                                    options: ["Please hold.", "Hold on a moment.", "Wait a second.", "All of the above"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 7: Путешествия и отели",
+                        description: "Фразы и выражения для путешествий: бронирование, навигация, решение проблем.",
+                        duration: "30 мин",
+                        type: "practice",
+                        quiz: {
+                            title: "Путешествия и отели",
+                            questions: [
+                                {
+                                    question: "Как спросить 'Где ближайший отель?'",
+                                    options: ["Where is the nearest hotel?", "How to find a hotel?", "Is there a hotel nearby?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я хочу забронировать номер'?",
+                                    options: ["I'd like to book a room.", "I want to reserve a room.", "Book a room for me.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Сколько стоит одноместный номер?'",
+                                    options: ["How much is a single room?", "Single room price?", "Cost of one room?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'У меня бронь на имя Смит'?",
+                                    options: ["I have a reservation under Smith.", "Booking for Smith.", "My name is Smith, I booked a room.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Есть ли Wi-Fi в отеле?'",
+                                    options: ["Is there Wi-Fi in the hotel?", "Do you have internet?", "Free Wi-Fi?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Когда выезд?'",
+                                    options: ["What time is check-out?", "When do I leave?", "Check-out time?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Мой номер не работает'?",
+                                    options: ["My room isn't working.", "There's a problem with my room.", "Room issue.", "All of the above"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Как спросить 'Как добраться до аэропорта?'",
+                                    options: ["How can I get to the airport?", "Airport direction?", "Way to airport?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Мне нужен ранний завтрак'?",
+                                    options: ["I need an early breakfast.", "Early breakfast, please.", "Breakfast early.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Можно оплатить картой?'",
+                                    options: ["Can I pay by card?", "Card payment?", "Do you accept cards?", "All of the above"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 8: Работа и карьера",
+                        description: "Профессиональная лексика, собеседования и деловое общение на английском.",
+                        duration: "38 мин",
+                        type: "speaking",
+                        quiz: {
+                            title: "Работа и карьера",
+                            questions: [
+                                {
+                                    question: "Как сказать 'Я ищу новую работу'?",
+                                    options: ["I'm looking for a new job.", "I want to change my job.", "I need a new position.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'У меня пятилетний опыт работы'?",
+                                    options: ["I have five years of experience.", "My experience is 5 years.", "I worked for 5 years.", "All of the above"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Какая у вас зарплата?'",
+                                    options: ["What's your salary?", "How much do you earn?", "Salary range?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я уволился с прошлой работы'?",
+                                    options: ["I quit my last job.", "I left my previous job.", "I resigned.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я отлично работаю в команде'?",
+                                    options: ["I'm a great team player.", "I work well in a team.", "Teamwork is my strength.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Какие у вас обязанности?'",
+                                    options: ["What are your responsibilities?", "Your duties?", "Job description?", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я готов к командировкам'?",
+                                    options: ["I'm ready for business trips.", "I can travel for work.", "Business travel is OK.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я закончил университет в 2020 году'?",
+                                    options: ["I graduated from university in 2020.", "I finished university in 2020.", "2020 — my graduation year.", "All of the above"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Я говорю на трёх языках'?",
+                                    options: ["I speak three languages.", "I'm trilingual.", "Three languages fluently.", "All of the above"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я надеюсь на сотрудничество'?",
+                                    options: ["I hope for cooperation.", "Looking forward to working with you.", "Hope we can collaborate.", "All of the above"],
+                                    correct: 1
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            spanishFluent: {
+                title: "Испанский для реального мира",
+                description: "Научитесь свободно общаться на испанском...",
+                duration: "30 дней интенсива",
+                lessons: [
+                    {
+                        title: "День 1: Основы испанского",
+                        description: "Приветствия, представления и базовые фразы.",
+                        duration: "22 мин",
+                        type: "dialog",
+                        quiz: {
+                            title: "Основы испанского",
+                            questions: [
+                                {
+                                    question: "Как сказать 'Доброе утро'?",
+                                    options: ["Buenos días", "Buenas tardes", "Buenas noches", "Hola"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Привет' неформально?",
+                                    options: ["Hola", "Buenos días", "Adiós", "Por favor"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Как тебя зовут?'",
+                                    options: ["¿Cómo te llamas?", "¿Cuál es tu nombre?", "¿Quién eres?", "¿Nombre?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как ответить 'Меня зовут Карлос'?",
+                                    options: ["Me llamo Carlos.", "Soy Carlos.", "Mi nombre es Carlos.", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'До свидания'?",
+                                    options: ["Adiós", "Hasta luego", "Chao", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Пожалуйста'?",
+                                    options: ["Por favor", "Gracias", "De nada", "Perdón"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Спасибо'?",
+                                    options: ["Gracias", "Por favor", "De nada", "Lo siento"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как ответить на 'Gracias'?",
+                                    options: ["De nada", "Por favor", "Gracias", "Adiós"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Откуда ты?'",
+                                    options: ["¿De dónde eres?", "¿Dónde vives?", "¿Cuál es tu país?", "¿Origen?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Я из Мексики'?",
+                                    options: ["Soy de México.", "Vivo en México.", "México es mi país.", "Todas las anteriores"],
+                                    correct: 0
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 2: Еда и рестораны",
+                        description: "Как заказывать еду и общаться с официантами.",
+                        duration: "28 мин",
+                        type: "practice",
+                        quiz: {
+                            title: "Еда и рестораны",
+                            questions: [
+                                {
+                                    question: "Как сказать 'Счёт, пожалуйста'?",
+                                    options: ["La cuenta, por favor", "¿Cuánto es?", "Pago ahora", "Gracias"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Что вы рекомендуете?'",
+                                    options: ["¿Qué me recomienda?", "¿Qué es bueno?", "Recomendación?", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я вегетарианец'?",
+                                    options: ["Soy vegetariano.", "No como carne.", "Solo verduras.", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Есть ли в этом блюде мясо?'",
+                                    options: ["¿Hay carne en esto?", "¿Contiene carne?", "Carne en el plato?", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Мне нужно меню'?",
+                                    options: ["Necesito el menú.", "¿Puedo ver el menú?", "Menú, por favor.", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я бы хотел воду'?",
+                                    options: ["Quisiera agua.", "Agua, por favor.", "Me gustaría agua.", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Сколько стоит?'",
+                                    options: ["¿Cuánto cuesta?", "¿Precio?", "¿Cuánto es?", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Всё было вкусно'?",
+                                    options: ["Todo estaba delicioso.", "Muy rico.", "Excelente comida.", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я аллергик на орехи'?",
+                                    options: ["Soy alérgico a los frutos secos.", "No puedo comer nueces.", "Alergia a nueces.", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Вы принимаете кредитные карты?'",
+                                    options: ["¿Aceptan tarjetas de crédito?", "¿Tarjeta?", "¿Puedo pagar con tarjeta?", "Todas las anteriores"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 3: Путешествия по Испании",
+                        description: "Фразы для навигации и общения с местными.",
+                        duration: "30 мин",
+                        type: "speaking",
+                        quiz: {
+                            title: "Путешествия",
+                            questions: [
+                                {
+                                    question: "Как спросить 'Где находится вокзал?'",
+                                    options: ["¿Dónde está la estación?", "¿Cómo llegar a la estación?", "¿Estación de tren?", "¿Dónde es la estación?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Мне нужна карта города'?",
+                                    options: ["Necesito un mapa de la ciudad.", "¿Tiene un mapa?", "Mapa, por favor.", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Как добраться до музея?'",
+                                    options: ["¿Cómo llego al museo?", "¿Dónde está el museo?", "Dirección al museo?", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я потерялся'?",
+                                    options: ["Estoy perdido.", "No encuentro el camino.", "Me he perdido.", "Todas las anteriores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Это далеко?'",
+                                    options: ["¿Está lejos?", "¿Muy lejos?", "¿Distancia?", "Todas las anteriores"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Мне нужен такси'?",
+                                    options: ["Necesito un taxi.", "Taxi, por favor.", "¿Dónde hay un taxi?", "Todas las antерiores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Сколько до центра?'",
+                                    options: ["¿Cuánto hasta el centro?", "¿Tiempo al centro?", "¿Lejos del centro?", "Todas las anteriores"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Поверните направо'?",
+                                    options: ["Gire a la derecha.", "Derecha.", "A la derecha.", "Todas las anteriores"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Где автобусная остановка?'",
+                                    options: ["¿Dónde está la parada de autobús?", "¿Parada de bus?", "Autobús?", "Todas las antерiores"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Спасибо за помощь'?",
+                                    options: ["Gracias por la ayuda.", "Muchas gracias.", "Gracias por ayudarme.", "Todas las antерiores"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 4: Времена и глаголы",
+                        description: "Presente, Pretérito Perfecto и Pretérito Indefinido.",
+                        duration: "35 мин",
+                        type: "grammar",
+                        quiz: {
+                            title: "Времена",
+                            questions: [
+                                {
+                                    question: "Как правильно: 'Yo ___ (comer) ayer.'",
+                                    options: ["como", "comí", "he comido", "comía"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Как правильно: 'Ella ___ (vivir) en Madrid.'",
+                                    options: ["vive", "vivió", "ha vivido", "vivía"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как правильно: 'Nosotros ___ (ir) al cine la semana pasada.'",
+                                    options: ["vamos", "fuimos", "hemos ido", "íbamos"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Как правильно: 'Tú ___ (hablar) con María?'",
+                                    options: ["hablas", "hablaste", "has hablado", "hablabas"],
+                                    correct: 2
+                                },
+                                {
+                                    question: "Как правильно: 'Ellos ___ (estudiar) español.'",
+                                    options: ["estudian", "estudiaron", "han estudiado", "estudiaban"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как правильно: 'Yo ___ (ver) esa película.'",
+                                    options: ["veo", "vi", "he visto", "veía"],
+                                    correct: 2
+                                },
+                                {
+                                    question: "Как правильно: '¿Cuándo ___ (nacer) tú?'",
+                                    options: ["naces", "naciste", "has nacido", "nacías"],
+                                    correct: 1
+                                },
+                                {
+                                    question: "Как правильно: 'Nosotros ___ (comprar) un coche.'",
+                                    options: ["compramos", "compramos ayer", "hemos comprado", "comprábamos"],
+                                    correct: 2
+                                },
+                                {
+                                    question: "Как правильно: 'Ella ___ (trabajar) aquí desde 2020.'",
+                                    options: ["trabaja", "trabajó", "ha trabajado", "trabajaba"],
+                                    correct: 2
+                                },
+                                {
+                                    question: "Как правильно: '¿___ (terminar) tú ya?'",
+                                    options: ["Terminas", "Terminaste", "Has terminado", "Terminabas"],
+                                    correct: 2
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 5: Испанские идиомы",
+                        description: "Популярные испанские выражения.",
+                        duration: "26 мин",
+                        type: "vocabulary",
+                        quiz: {
+                            title: "Идиомы",
+                            questions: [
+                                {
+                                    question: "Что значит 'Estar en las nubes'?",
+                                    options: ["Быть в облаках", "Мечтать", "Не обращать внимания", "Все варианты верны"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Что значит 'Costar un ojo de la cara'?",
+                                    options: ["Стоить целое состояние", "Потерять глаз", "Быть дорогим", "Оба A и C"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Что значит 'No tener pelos en la lengua'?",
+                                    options: ["Говорить прямо", "Быть без языка", "Молчать", "Быть вежливым"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Что значит 'Echar agua al mar'?",
+                                    options: ["Лить воду в море", "Заниматься бесполезным делом", "Тратить время", "Все варианты верны"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Что значит 'Dar en el clavo'?",
+                                    options: ["Попасть в точку", "Ударить гвоздь", "Быть правым", "Оба A и C"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Что значит 'Meter la pata'?",
+                                    options: ["Сунуть лапу", "Сказать глупость", "Сделать ошибку", "Оба B и C"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Что значит 'Ser pan comido'?",
+                                    options: ["Быть съеденным хлебом", "Быть очень простым", "Лёгкая задача", "Оба B и C"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Что значит 'Tomar el pelo'?",
+                                    options: ["Взять волосы", "Дразнить", "Обманывать", "Оба B и C"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Что значит 'Estar como una cabra'?",
+                                    options: ["Быть как коза", "Сойти с ума", "Быть сумасшедшим", "Оба B и C"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Что значит 'Ir viento en popa'?",
+                                    options: ["Идти по ветру", "Всё идёт отлично", "Успех во всём", "Все варианты верны"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            frenchFluent: {
+                title: "Французский как родной",
+                description: "Достигните уровня свободного владения...",
+                duration: "30 дней интенсива",
+                lessons: [
+                    {
+                        title: "День 1: Французские приветствия",
+                        description: "Формальные и неформальные способы приветствия.",
+                        duration: "24 мин",
+                        type: "dialog",
+                        quiz: {
+                            title: "Приветствия",
+                            questions: [
+                                {
+                                    question: "Как сказать 'До свидания'?",
+                                    options: ["Au revoir", "Bonjour", "Salut", "Adieu"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Привет' неформально?",
+                                    options: ["Salut", "Bonjour", "Bonsoir", "Merci"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Добрый день'?",
+                                    options: ["Bonjour", "Bonsoir", "Bonne nuit", "Salut"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Добрый вечер'?",
+                                    options: ["Bonsoir", "Bonjour", "Bonne nuit", "Salut"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Как поживаете?' формально?",
+                                    options: ["Comment allez-vous?", "Ça va?", "Comment ça va?", "Tu vas bien?"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как ответить 'Спасибо'?",
+                                    options: ["Merci", "S'il vous plaît", "De rien", "Excusez-moi"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как ответить на 'Merci'?",
+                                    options: ["De rien", "Merci", "S'il vous plaît", "Pardon"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Пожалуйста'?",
+                                    options: ["S'il vous plaît", "Merci", "De rien", "Excusez-moi"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Извините'?",
+                                    options: ["Excusez-moi", "Pardon", "Désolé", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как представиться?",
+                                    options: ["Je m'appelle...", "Mon nom est...", "Je suis...", "Toutes les réponses"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 2: Кафе и рестораны",
+                        description: "Как заказывать в парижских кафе.",
+                        duration: "29 мин",
+                        type: "practice",
+                        quiz: {
+                            title: "Кафе и рестораны",
+                            questions: [
+                                {
+                                    question: "Как сказать 'Я бы хотел воду'?",
+                                    options: ["Je voudrais de l'eau", "Je veux de l'eau", "Donnez-moi de l'eau", "J'aime l'eau"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как сказать 'Счёт, пожалуйста'?",
+                                    options: ["L'addition, s'il vous plaît", "La facture", "Payer", "Toutes les réponses"],
+                                    correct: 0
+                                },
+                                {
+                                    question: "Как спросить 'Что вы рекомендуете?'",
+                                    options: ["Qu'est-ce que vous recommandez?", "Quel plat conseillez-vous?", "Une recommandation?", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я вегетарианец'?",
+                                    options: ["Je suis végétarien", "Pas de viande", "Je ne mange pas de viande", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Есть ли в этом блюде глютен?'",
+                                    options: ["Est-ce qu'il y a du gluten?", "Contient du gluten?", "Sans gluten?", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Мне нужно меню'?",
+                                    options: ["Je voudrais la carte", "La carte, s'il vous plaît", "Menu?", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Всё было вкусно'?",
+                                    options: ["C'était délicieux", "Très bon", "Excellent", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Вы принимаете кредитные карты?'",
+                                    options: ["Acceptez-vous les cartes de crédit?", "Carte bancaire?", "Paiement par carte?", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я аллергик на молочные продукты'?",
+                                    options: ["Je suis allergique aux produits laitiers", "Pas de lait", "Allergie au lait", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Принесите, пожалуйста, счёт'?",
+                                    options: ["Apportez-moi l'addition, s'il vous plaît", "L'addition!", "Je voudrais payer", "Toutes les réponses"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        title: "День 3: Культура и искусство",
+                        description: "Разговоры о французском кино и литературе.",
+                        duration: "33 мин",
+                        type: "speaking",
+                        quiz: {
+                            title: "Культура",
+                            questions: [
+                                {
+                                    question: "Как сказать 'Я люблю французское кино'?",
+                                    options: ["J'adore le cinéma français", "J'aime le film français", "Le cinéma français me plaît", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Мой любимый писатель — Виктор Гюго'?",
+                                    options: ["Mon écrivain préféré est Victor Hugo", "J'aime Victor Hugo", "Victor Hugo est mon favori", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Вы читали этого автора?'",
+                                    options: ["Avez-vous lu cet auteur?", "Vous connaissez cet écrivain?", "Lecture de cet auteur?", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я обожаю французскую живопись'?",
+                                    options: ["J'adore la peinture française", "La peinture française me passionne", "J'aime l'art français", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Лувр — мой любимый музей'?",
+                                    options: ["Le Louvre est mon musée préféré", "J'adore le Louvre", "Le Louvre, c'est mon favori", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как спросить 'Какой ваш любимый фильм?'",
+                                    options: ["Quel est votre film préféré?", "Film favori?", "Vous aimez quel film?", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я хочу посетить Версаль'?",
+                                    options: ["Je veux visiter Versailles", "J'aimerais aller à Versailles", "Versailles, je veux y aller", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Французская музыка мне нравится'?",
+                                    options: ["J'aime la musique française", "La musique française me plaît", "J'adore la chanson française", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Я увлекаюсь французской историей'?",
+                                    options: ["Je m'intéresse à l'histoire de France", "J'aime l'histoire française", "L'histoire de France me passionne", "Toutes les réponses"],
+                                    correct: 3
+                                },
+                                {
+                                    question: "Как сказать 'Париж — город любви'?",
+                                    options: ["Paris est la ville de l'amour", "La ville de l'amour, c'est Paris", "Paris, c'est l'amour", "Toutes les réponses"],
+                                    correct: 3
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        };
+
+        function showCourses() {
+            document.getElementById('heroSection').style.display = 'block';
+            document.getElementById('coursesSection').style.display = 'block';
+            document.getElementById('courseContentSection').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        function showPayment() {
+            document.getElementById('heroSection').style.display = 'none';
+            document.getElementById('coursesSection').style.display = 'none';
+            document.getElementById('courseContentSection').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'block';
+        }
+
+        function showCourseContent(courseId) {
+            if (!isPremium) {
+                showPayment();
+                return;
+            }
+            const course = courses[courseId];
+            if (!course) return;
+            currentCourse = courseId;
+            document.getElementById('courseTitle').textContent = course.title;
+            document.getElementById('courseDescription').textContent = course.description;
+            document.getElementById('courseDuration').textContent = course.duration;
+            const lessonsList = document.getElementById('lessonsList');
+            lessonsList.innerHTML = '';
+            course.lessons.forEach((lesson, index) => {
+                const lessonElement = document.createElement('div');
+                lessonElement.className = 'lesson-item';
+                lessonElement.innerHTML = `
+                    <h3>${lesson.title}</h3>
+                    <p>${lesson.description}</p>
+                    <div class="lesson-meta">
+                        <span>${getLessonTypeIcon(lesson.type)} ${getLessonTypeName(lesson.type)}</span>
+                        <span class="lesson-duration">${lesson.duration}</span>
+                    </div>
+                `;
+                lessonElement.onclick = () => startCourseQuiz(courseId, index);
+                lessonsList.appendChild(lessonElement);
+            });
+            document.getElementById('heroSection').style.display = 'none';
+            document.getElementById('coursesSection').style.display = 'none';
+            document.getElementById('courseContentSection').style.display = 'block';
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'none';
+        }
+
+        function getLessonTypeIcon(type) {
+            const icons = {
+                dialog: '<i class="fas fa-comments"></i>',
+                practice: '<i class="fas fa-laptop"></i>',
+                speaking: '<i class="fas fa-microphone"></i>',
+                grammar: '<i class="fas fa-book"></i>',
+                vocabulary: '<i class="fas fa-list"></i>'
+            };
+            return icons[type] || '<i class="fas fa-graduation-cap"></i>';
+        }
+
+        function getLessonTypeName(type) {
+            const names = {
+                dialog: 'Диалог',
+                practice: 'Практика',
+                speaking: 'Разговор',
+                grammar: 'Грамматика',
+                vocabulary: 'Лексика'
+            };
+            return names[type] || 'Урок';
+        }
+
+        function startCourseQuiz(courseId, lessonIndex) {
+            const lesson = courses[courseId].lessons[lessonIndex];
+            if (!lesson || !lesson.quiz) return;
+            currentLessonIndex = lessonIndex;
+            currentQuiz = lesson.quiz;
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+            document.getElementById('heroSection').style.display = 'none';
+            document.getElementById('coursesSection').style.display = 'none';
+            document.getElementById('courseContentSection').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'block';
+            document.getElementById('paymentSection').style.display = 'none';
+        }
+
+        function loadQuestion() {
+            const originalQuestion = currentQuiz.questions[currentQuestionIndex];
+            // Shuffle options but keep track of correct index
+            const indexedOptions = originalQuestion.options.map((opt, idx) => ({ text: opt, isCorrect: idx === originalQuestion.correct }));
+            const shuffled = shuffleArray(indexedOptions);
+            const correctShuffledIndex = shuffled.findIndex(opt => opt.isCorrect);
+
+            document.getElementById('quizTitle').textContent = currentQuiz.title;
+            document.getElementById('quizQuestion').textContent = originalQuestion.question;
+            document.getElementById('quizProgress').textContent = `Вопрос ${currentQuestionIndex + 1} из ${currentQuiz.questions.length}`;
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+            shuffled.forEach((opt, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.textContent = opt.text;
+                optionDiv.onclick = () => selectOption(optionDiv, index, correctShuffledIndex);
+                optionsContainer.appendChild(optionDiv);
+            });
+            document.querySelector('.btn-submit').style.display = 'block';
+            document.querySelector('.btn-next').style.display = 'none';
+            selectedOption = null;
+            window.currentCorrectIndex = correctShuffledIndex; // store for submitAnswer
+        }
+
+        function selectOption(element, optionIndex, correctIndex) {
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedOption = optionIndex;
+        }
+
+        function submitAnswer() {
+            if (selectedOption === null) {
+                alert('Пожалуйста, выберите ответ!');
+                return;
+            }
+            const correctAnswer = window.currentCorrectIndex;
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach((option, index) => {
+                if (index === correctAnswer) {
+                    option.style.backgroundColor = '#dcfce7';
+                    option.style.borderColor = '#22c55e';
+                }
+                if (index === selectedOption && index !== correctAnswer) {
+                    option.style.backgroundColor = '#fee2e2';
+                    option.style.borderColor = '#ef4444';
+                }
+            });
+            if (selectedOption === correctAnswer) score++;
+            document.querySelector('.btn-submit').style.display = 'none';
+            document.querySelector('.btn-next').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentQuiz.questions.length) {
+                loadQuestion();
+            } else {
+                const percentage = Math.round((score / currentQuiz.questions.length) * 100);
+                alert(`Викторина завершена!\nВаш результат: ${score} из ${currentQuiz.questions.length} (${percentage}%)`);
+                showCourseContent(currentCourse);
+            }
+        }
+
+        function activatePremium() {
+            const cardNumber = document.getElementById('cardNumber').value;
+            const expiryDate = document.getElementById('expiryDate').value;
+            const cvv = document.getElementById('cvv').value;
+            if (cardNumber.replace(/\s/g, '').length < 16 || expiryDate.length < 5 || cvv.length < 3) {
+                alert('Пожалуйста, заполните все поля корректно!');
+                return;
+            }
+            isPremium = true;
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('cardNumber').value = '';
+            document.getElementById('expiryDate').value = '';
+            document.getElementById('cvv').value = '';
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+                showCourses();
+            }, 3000);
+        }
+
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            let formattedValue = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) formattedValue += ' ';
+                formattedValue += value[i];
+            }
+            e.target.value = formattedValue.substring(0, 19);
+        });
+
+        document.getElementById('expiryDate').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            e.target.value = value;
+        });
+
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '').substring(0, 3);
+        });
+
+        showCourses();
+    </script>
+</body>
+</html>
